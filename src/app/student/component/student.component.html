@@ -1,0 +1,108 @@
+<html>
+  <style>
+    body {
+      border: 20px solid black;
+      margin: 0;
+      height: 100vh;
+    }
+    .search-container {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .search-container input[type="text"] {
+      padding: 6px;
+      font-size: 14px;
+      width: 200px;
+    }
+
+    .search-container button {
+      padding: 6px 12px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+  </style>
+  <body>
+    <p>student.component.html</p>
+    <div class="search-container">
+ <input type="text" placeholder="Student Id eg. 1004" (input)="onInput($event)" />
+<button (click)="searchStudentById()">Search</button>
+
+    </div>
+    <table style="border-collapse: collapse; width: 100%; text-align: left">
+      <thead>
+        <tr style="background-color: #4caf50; color: white">
+          <th style="padding: 8px; border: 1px solid #ddd">StudentId</th>
+          <th style="padding: 8px; border: 1px solid #ddd">Student's Name</th>
+          <th style="padding: 8px; border: 1px solid #ddd">K Ketema</th>
+          <th style="padding: 8px; border: 1px solid #ddd">Phone Number</th>
+          <th style="padding: 8px; border: 1px solid #ddd">Comment</th>
+          <th style="padding: 8px; border: 1px solid #ddd">Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr
+          *ngFor="let s of studentList | slice : start : end; let i = index"
+          [style.background-color]="i % 2 === 0 ? '#f9f9f9' : 'white'"
+        >
+          <td style="padding: 8px; border: 1px solid #ddd">
+            {{ s.studentId }}
+          </td>
+          <td style="padding: 8px; border: 1px solid #ddd">
+            {{ s.firstName }} {{ s.lastName }}
+            {{ s.gender == "F" ? "(girl)" : "(boy)" }}
+          </td>
+
+          <td style="padding: 8px; border: 1px solid #ddd">
+            {{ s.kifleKetema }}
+          </td>
+          <td style="padding: 8px; border: 1px solid #ddd">{{ s.phone }}</td>
+
+          <td style="padding: 8px; border: 1px solid #ddd">{{ s.comment }}</td>
+
+          <div style="text-align: center">
+            <button
+              (click)="deleteStudent()"
+              [disabled]="isUserAdmin"
+              style="padding: 6px 12px; margin-right: 5px; cursor: pointer"
+            >
+              Delete
+            </button>
+            <button
+              (click)="updateStudent()"
+              [disabled]="end >= studentList.length"
+              style="padding: 6px 12px; cursor: pointer"
+            >
+              Update
+            </button>
+            <button
+              (click)="showDetailStudent()"
+              [disabled]="end >= studentList.length"
+              style="padding: 6px 12px; cursor: pointer"
+            >
+              Detail
+            </button>
+          </div>
+        </tr>
+      </tbody>
+    </table>
+
+    <div style="text-align: center">
+      <button
+        (click)="prev()"
+        [disabled]="start === 0"
+        style="padding: 6px 12px; margin-right: 5px; cursor: pointer"
+      >
+        Prev
+      </button>
+      <button
+        (click)="next()"
+        [disabled]="end >= studentList.length"
+        style="padding: 6px 12px; cursor: pointer"
+      >
+        Next
+      </button>
+    </div>
+  </body>
+</html>

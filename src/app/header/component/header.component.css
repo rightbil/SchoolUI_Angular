@@ -1,0 +1,11 @@
+
+.username{
+
+}
+img {
+  width: 30px;       /* set your desired width */
+  height: 30px;      /* set same height to keep it square */
+  border-radius: 50%; /* makes it circular */
+  object-fit: cover;  /* ensures the image fills the circle without distortion */
+  border: 2px solid #ccc; /* optional: add a border */
+}
